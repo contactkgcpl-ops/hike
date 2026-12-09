@@ -71,13 +71,13 @@
             <div id="detailContainer" class="hidden space-y-12">
 
                 <!-- Top Grid: Image + Info & Packaging Configurator -->
-                <div class="bg-white rounded-3xl border border-gray-200/80 shadow-sm p-5 sm:p-8 lg:p-10">
+                <div class="bg-white  border border-gray-200/80 shadow-sm p-5 sm:p-8 lg:p-10">
                     <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-start">
 
                         <!-- Left Column: Product Image & Contract Manufacturing Highlight -->
                         <div class="lg:col-span-5 space-y-5">
                             <div
-                                class="relative rounded-2xl overflow-hidden bg-gray-100 border border-gray-200 aspect-[4/3]">
+                                class="relative  overflow-hidden bg-gray-100 border border-gray-200 aspect-[4/3]">
                                 <img id="detailImage" src="" alt="" class="w-full h-full object-cover">
                                 <div class="absolute top-4 left-4 flex flex-wrap gap-2">
                                     <span id="detailFormBadge"
@@ -88,10 +88,10 @@
                             </div>
 
                             <!-- Contract Manufacturing & Labeling Card -->
-                            <div class="rounded-2xl bg-green-50/70 border border-green-200 p-5">
+                            <div class=" bg-green-50/70 border border-green-200 p-5">
                                 <div class="flex items-start gap-3">
                                     <div
-                                        class="w-10 h-10 rounded-xl bg-primary text-white flex items-center justify-center shrink-0">
+                                        class="w-10 h-10  bg-primary text-white flex items-center justify-center shrink-0">
                                         <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor"
                                             stroke-width="2">
                                             <path stroke-linecap="round" stroke-linejoin="round"
@@ -371,7 +371,7 @@
                     const url = `product-detail.html?slug=${encodeURIComponent(item.slug)}`;
                     return `
                     <a href="${url}" aria-label="View details for ${escapeHTML(item.name)}"
-                        class="bg-white rounded-2xl border border-gray-200/80 shadow-sm hover:shadow-lg hover:-translate-y-1 transition-all duration-300 flex flex-col overflow-hidden group cursor-pointer">
+                        class="bg-white border border-gray-200/80 shadow-sm hover:shadow-lg hover:-translate-y-1 transition-all duration-300 flex flex-col overflow-hidden group cursor-pointer">
                         <div class="relative h-44 bg-gray-100 overflow-hidden">
                             <img src="${escapeHTML(item.image)}"
                                 alt="${escapeHTML(item.name)}"
