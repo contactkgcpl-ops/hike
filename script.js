@@ -3,105 +3,97 @@
    ========================================================================== */
 
 document.addEventListener('DOMContentLoaded', () => {
-    // 1. Header Scroll Interaction
-    const header = document.getElementById('mainHeader');
-    const scrollThreshold = 20;
+    // 1-3. Header Scroll, Mobile Drawer & Dropdown (handled by header.js when loaded)
+    if (!window.__hikeHeaderInitialized) {
+        const header = document.getElementById('mainHeader');
+        const scrollThreshold = 20;
 
-    const handleScroll = () => {
-        if (window.scrollY > scrollThreshold) {
-            header.classList.add('scrolled');
-        } else {
-            header.classList.remove('scrolled');
-        }
-    };
-
-    window.addEventListener('scroll', handleScroll);
-    // Call handler immediately on load to catch current scroll position
-    handleScroll();
-
-    // 2. Mobile Nav Drawer Interaction
-    const mobileToggle = document.getElementById('mobileToggle');
-    const navMenu = document.getElementById('navMenu');
-    const mobileOverlay = document.getElementById('mobileOverlay');
-
-    const toggleMobileMenu = () => {
-        const isActive = mobileToggle.classList.contains('active');
-
-        if (isActive) {
-            closeMobileMenu();
-        } else {
-            openMobileMenu();
-        }
-    };
-
-    const openMobileMenu = () => {
-        mobileToggle.classList.add('active');
-        navMenu.classList.add('active');
-        mobileOverlay.classList.add('active');
-        document.body.style.overflow = 'hidden'; // Lock background scrolling
-    };
-
-    const closeMobileMenu = () => {
-        mobileToggle.classList.remove('active');
-        navMenu.classList.remove('active');
-        mobileOverlay.classList.remove('active');
-        document.body.style.overflow = ''; // Unlock background scrolling
-    };
-
-    mobileToggle.addEventListener('click', toggleMobileMenu);
-    mobileOverlay.addEventListener('click', closeMobileMenu);
-
-    // 3. Mobile Navigation & Dropdown Handling
-    const servicesToggle = document.getElementById('servicesToggle');
-    const servicesDropdown = servicesToggle ? servicesToggle.closest('.dropdown') : null;
-    const menuLinks = document.querySelectorAll('.nav-menu a');
-
-    menuLinks.forEach(link => {
-        link.addEventListener('click', (e) => {
-            // Only apply mobile logic for viewport width <= 991px
-            if (window.innerWidth <= 991) {
-                const href = link.getAttribute('href') || '';
-                
-                // If it is the parent toggle button or just a spacer hash
-                if (link.id === 'servicesToggle' || href === '#') {
-                    e.preventDefault();
-                    if (servicesDropdown) {
-                        servicesDropdown.classList.toggle('active');
-                    }
-                    return;
+        if (header) {
+            const handleScroll = () => {
+                if (window.scrollY > scrollThreshold) {
+                    header.classList.add('scrolled');
+                } else {
+                    header.classList.remove('scrolled');
                 }
+            };
 
-                // Check if it is a same-page anchor link (starts with # or matches current page name + #)
-                const currentPage = window.location.pathname.split('/').pop() || 'index.html';
-                const linkPage = href.split('#')[0];
-                const isAnchorOnSamePage = href.startsWith('#') || 
-                    (href.includes('#') && (linkPage === '' || linkPage === currentPage || (currentPage === 'index.html' && linkPage === 'index.html')));
+            window.addEventListener('scroll', handleScroll);
+            handleScroll();
+        }
 
-                if (isAnchorOnSamePage) {
-                    e.preventDefault();
-                    closeMobileMenu();
-                    const targetId = href.split('#')[1];
-                    const targetEl = document.getElementById(targetId);
-                    if (targetEl) {
-                        targetEl.scrollIntoView({ behavior: 'smooth' });
+        const mobileToggle = document.getElementById('mobileToggle');
+        const navMenu = document.getElementById('navMenu');
+        const mobileOverlay = document.getElementById('mobileOverlay');
+
+        const openMobileMenu = () => {
+            mobileToggle?.classList.add('active');
+            navMenu?.classList.add('active');
+            mobileOverlay?.classList.add('active');
+            document.body.style.overflow = 'hidden';
+        };
+
+        const closeMobileMenu = () => {
+            mobileToggle?.classList.remove('active');
+            navMenu?.classList.remove('active');
+            mobileOverlay?.classList.remove('active');
+            document.body.style.overflow = '';
+        };
+
+        const toggleMobileMenu = () => {
+            if (mobileToggle?.classList.contains('active')) {
+                closeMobileMenu();
+            } else {
+                openMobileMenu();
+            }
+        };
+
+        if (mobileToggle) mobileToggle.addEventListener('click', toggleMobileMenu);
+        if (mobileOverlay) mobileOverlay.addEventListener('click', closeMobileMenu);
+
+        const servicesToggle = document.getElementById('servicesToggle');
+        const servicesDropdown = servicesToggle ? servicesToggle.closest('.dropdown') : null;
+        const menuLinks = document.querySelectorAll('.nav-menu a');
+
+        menuLinks.forEach(link => {
+            link.addEventListener('click', (e) => {
+                if (window.innerWidth <= 991) {
+                    const href = link.getAttribute('href') || '';
+
+                    if (link.id === 'servicesToggle' || href === '#') {
+                        e.preventDefault();
+                        if (servicesDropdown) {
+                            servicesDropdown.classList.toggle('active');
+                        }
+                        return;
+                    }
+
+                    const currentPage = window.location.pathname.split('/').pop() || 'index.html';
+                    const linkPage = href.split('#')[0];
+                    const isAnchorOnSamePage = href.startsWith('#') ||
+                        (href.includes('#') && (linkPage === '' || linkPage === currentPage || (currentPage === 'index.html' && linkPage === 'index.html')));
+
+                    if (isAnchorOnSamePage) {
+                        e.preventDefault();
+                        closeMobileMenu();
+                        const targetId = href.split('#')[1];
+                        const targetEl = document.getElementById(targetId);
+                        if (targetEl) {
+                            targetEl.scrollIntoView({ behavior: 'smooth' });
+                        }
                     }
                 }
-                
-                // For all other regular page links (about.html, contact.html, subpages),
-                // we do NOT call e.preventDefault(), allowing browser native navigation.
+            });
+        });
+
+        window.addEventListener('resize', () => {
+            if (window.innerWidth > 991) {
+                closeMobileMenu();
+                if (servicesDropdown) {
+                    servicesDropdown.classList.remove('active');
+                }
             }
         });
-    });
-
-    // Handle screen resize, reset state if transitioned from mobile to desktop
-    window.addEventListener('resize', () => {
-        if (window.innerWidth > 991) {
-            closeMobileMenu();
-            if (servicesDropdown) {
-                servicesDropdown.classList.remove('active');
-            }
-        }
-    });
+    }
 
     // 4. WhatsApp B2B Form Redirect
     const inquiryForms = document.querySelectorAll('form');
