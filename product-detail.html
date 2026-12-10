@@ -79,12 +79,6 @@
                             <div
                                 class="relative  overflow-hidden bg-gray-100 border border-gray-200 aspect-[4/3]">
                                 <img id="detailImage" src="" alt="" class="w-full h-full object-cover">
-                                <div class="absolute top-4 left-4 flex flex-wrap gap-2">
-                                    <span id="detailFormBadge"
-                                        class="px-3 py-1 rounded-full bg-primary/90 text-white text-xs font-heading font-semibold"></span>
-                                    <span id="detailCategoryBadge"
-                                        class="px-3 py-1 rounded-full bg-white/95 text-gray-800 text-xs font-heading font-semibold shadow-sm"></span>
-                                </div>
                             </div>
 
                             <!-- Contract Manufacturing & Labeling Card -->
@@ -299,8 +293,6 @@
             document.getElementById('breadcrumbName').textContent = product.name;
             document.getElementById('detailTitle').textContent = product.name;
             document.getElementById('detailDescription').textContent = product.description;
-            document.getElementById('detailFormBadge').textContent = product.formLabel;
-            document.getElementById('detailCategoryBadge').textContent = product.categoryLabel;
 
             const detailImg = document.getElementById('detailImage');
             detailImg.src = product.image;
