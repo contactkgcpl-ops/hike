@@ -51,7 +51,7 @@
             <nav aria-label="Breadcrumb" class="mb-6 flex flex-wrap items-center gap-2 text-sm text-gray-500">
                 <a href="index.html" class="hover:text-primary transition">Home</a>
                 <span>/</span>
-                <a href="products.html" class="hover:text-primary transition">Products</a>
+                <a href="products.html" id="breadcrumbCatalogLink" class="hover:text-primary transition">Products</a>
                 <span>/</span>
                 <span id="breadcrumbName" class="text-gray-900 font-medium">Product Details</span>
             </nav>
@@ -96,7 +96,7 @@
                                         <h2 class="font-heading font-bold text-base text-primary mb-1">
                                             Contract Manufacturing &amp; Private Labeling
                                         </h2>
-                                        <p class="text-sm text-gray-700 leading-relaxed">
+                                        <p id="oemComplianceText" class="text-sm text-gray-700 leading-relaxed">
                                             We provide complete <strong>contract manufacturing (OEM / White Label)</strong>
                                             and <strong>custom labeling</strong> solutions. Launch under your own brand
                                             name with FSSAI &amp; export-compliant packaging, customized mesh/grade specs,
@@ -126,7 +126,7 @@
                                 <h3 class="font-heading font-bold text-sm uppercase tracking-wider text-gray-800 mb-3">
                                     What We Offer For This Product
                                 </h3>
-                                <ul class="grid grid-cols-1 sm:grid-cols-2 gap-2.5 text-sm text-gray-700">
+                                <ul id="offerHighlightsList" class="grid grid-cols-1 sm:grid-cols-2 gap-2.5 text-sm text-gray-700">
                                     <li class="flex items-center gap-2">
                                         <span class="w-2 h-2 rounded-full bg-accent shrink-0"></span>
                                         Contract Manufacturing (OEM)
@@ -209,14 +209,12 @@
                             <div class="flex flex-col sm:flex-row gap-3">
                                 <button type="button" id="whatsappQuoteBtn"
                                     class="flex-1 py-3.5 px-6 rounded-xl bg-primary text-white font-heading font-semibold text-sm sm:text-base hover:bg-accent transition inline-flex items-center justify-center gap-2.5 cursor-pointer shadow-sm">
-                                    <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor"
-                                        stroke-width="2">
-                                        <path stroke-linecap="round" stroke-linejoin="round"
-                                            d="M8 12h.01M12 12h.01M16 12h.01M21 12c0 4.418-4.03 8-9 8a9.863 9.863 0 01-4.255-.949L3 20l1.395-3.72C3.512 15.042 3 13.574 3 12c0-4.418 4.03-8 9-8s9 3.582 9 8z" />
+                                    <svg class="w-5 h-5" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                                        <path d="M12.031 2c-5.516 0-9.969 4.453-9.969 9.969 0 1.766.469 3.484 1.344 5l-1.406 5.156 5.281-1.375c1.469.797 3.109 1.219 4.75 1.219 5.516 0 9.969-4.453 9.969-9.969S17.547 2 12.031 2zm5.813 14.125c-.25.703-1.438 1.344-2 1.422-.516.078-1.172.109-1.891-.125-.438-.141-1-.328-1.719-.641-3.016-1.313-4.984-4.359-5.141-4.563-.156-.203-1.234-1.641-1.234-3.125s.781-2.219 1.063-2.516c.281-.297.609-.375.813-.375.203 0 .406 0 .578.016.188.016.438-.078.688.516.25.609.859 2.094.938 2.25.078.156.125.344.031.547-.094.203-.156.328-.313.5-.156.172-.313.391-.453.516-.156.156-.313.328-.141.641.172.313.781 1.297 1.672 2.094 1.156 1.031 2.125 1.344 2.438 1.5.313.156.484.125.672-.078.188-.203.766-.891.969-1.203.203-.313.406-.266.688-.156.281.109 1.797.844 2.109 1 .313.156.516.234.594.359.078.125.078.734-.172 1.438z"/>
                                     </svg>
                                     <span>Enquire for Contract Manufacturing &amp; Quote</span>
                                 </button>
-                                <a href="products.html"
+                                <a href="products.html" id="allProductsBtn"
                                     class="py-3.5 px-6 rounded-xl border border-gray-300 bg-white text-gray-800 font-heading font-semibold text-sm sm:text-base hover:border-primary hover:text-primary transition inline-flex items-center justify-center">
                                     All Products
                                 </a>
@@ -232,7 +230,7 @@
                         <h2 id="relatedHeading" class="text-2xl font-heading font-extrabold text-gray-900">
                             Related Products
                         </h2>
-                        <a href="products.html"
+                        <a href="products.html" id="viewCatalogLink"
                             class="text-sm font-heading font-semibold text-primary hover:text-accent transition">
                             View Full Catalog &rarr;
                         </a>
@@ -290,6 +288,159 @@
                     .replace(/"/g, '&quot;');
             }
 
+            const BEVERAGE_MUKHWAS_CATS = ['tea-coffee', 'mocktail-mojito', 'beverages', 'mukhwas-paan'];
+            const isBeverageMukhwasProduct = BEVERAGE_MUKHWAS_CATS.includes(product.categoryId);
+            const isCosmeticProduct = product.categoryId === 'cosmetics';
+            const isHomeCareProduct = product.categoryId === 'home-care';
+
+            const breadcrumbCatalogLink = document.getElementById('breadcrumbCatalogLink');
+            const allProductsBtn = document.getElementById('allProductsBtn');
+            const viewCatalogLink = document.getElementById('viewCatalogLink');
+            const oemComplianceText = document.getElementById('oemComplianceText');
+            const offerHighlightsList = document.getElementById('offerHighlightsList');
+            const packagingOptionsEl = document.getElementById('packagingOptions');
+            const labelingSelectEl = document.getElementById('labelingOption');
+            const packSizeSelectEl = document.getElementById('packSizeOption');
+
+            function renderPackagingButtons(options) {
+                if (!packagingOptionsEl) return;
+                packagingOptionsEl.innerHTML = options
+                    .map((opt, idx) => {
+                        const activeClasses = idx === 0
+                            ? 'active border-primary bg-green-50/60'
+                            : 'border-gray-200 bg-white hover:border-primary/50';
+                        return `
+                        <button type="button" data-packaging="${escapeHTML(opt.title)}"
+                            class="pkg-btn text-left p-3.5 rounded-xl border-2 ${activeClasses} transition cursor-pointer">
+                            <span class="block font-heading font-bold text-sm text-gray-900">${escapeHTML(opt.title)}</span>
+                            <span class="block text-xs text-gray-500 mt-0.5">${escapeHTML(opt.sub)}</span>
+                        </button>`;
+                    })
+                    .join('');
+            }
+
+            function renderOfferHighlights(items) {
+                if (!offerHighlightsList) return;
+                offerHighlightsList.innerHTML = items
+                    .map(
+                        (text) => `
+                        <li class="flex items-center gap-2">
+                            <span class="w-2 h-2 rounded-full bg-accent shrink-0"></span>
+                            ${escapeHTML(text)}
+                        </li>`
+                    )
+                    .join('');
+            }
+
+            function renderSelectOptions(selectEl, options) {
+                if (!selectEl) return;
+                selectEl.innerHTML = options
+                    .map((opt) => `<option value="${escapeHTML(opt)}">${escapeHTML(opt)}</option>`)
+                    .join('');
+            }
+
+            if (isCosmeticProduct) {
+                if (breadcrumbCatalogLink) {
+                    breadcrumbCatalogLink.href = 'cosmetics.html';
+                    breadcrumbCatalogLink.textContent = 'Cosmetics & Personal Care';
+                }
+                if (allProductsBtn) {
+                    allProductsBtn.href = 'cosmetics.html';
+                    allProductsBtn.textContent = 'All Cosmetics';
+                }
+                if (viewCatalogLink) {
+                    viewCatalogLink.href = 'cosmetics.html';
+                    viewCatalogLink.innerHTML = 'View Cosmetics Catalog &rarr;';
+                }
+                if (oemComplianceText) {
+                    oemComplianceText.innerHTML =
+                        'We provide complete <strong>contract manufacturing (OEM / White Label)</strong> and <strong>custom labeling</strong> solutions. Launch under your own brand name with GMP &amp; export-compliant packaging, customized botanical/active formulations, and batch quality assurance.';
+                }
+                renderOfferHighlights([
+                    'Contract Manufacturing (OEM)',
+                    'Custom Brand Labeling & Artwork',
+                    'Retail Bottles, Tubes & Bulk Drums',
+                    'pH-Balanced & Stability Tested'
+                ]);
+                renderPackagingButtons([
+                    { title: 'Bottle / Pump', sub: 'Dropper / Pump / Flip-Top' },
+                    { title: 'Tube', sub: 'Lami / Squeeze Tube' },
+                    { title: 'Jar', sub: 'Cream / Glass / PET Jar' },
+                    { title: 'Bulk Drum', sub: '25 kg / 50 kg HDPE Drum' }
+                ]);
+                renderSelectOptions(labelingSelectEl, [
+                    'Custom Private Labeling (Your Brand)',
+                    'Hike Standard Labeling',
+                    'Unlabeled / Bulk Formulation'
+                ]);
+                renderSelectOptions(packSizeSelectEl, [
+                    '50 ml / 100 ml Retail Pack',
+                    '200 ml / 500 ml Retail Pack',
+                    '1 L / 5 L Salon & Refill Pack',
+                    '25 kg / 50 kg Bulk Drum',
+                    'Custom Fill Volume'
+                ]);
+            } else if (isHomeCareProduct) {
+                if (breadcrumbCatalogLink) {
+                    breadcrumbCatalogLink.href = 'home-care.html';
+                    breadcrumbCatalogLink.textContent = 'Home Care & Cleaning';
+                }
+                if (allProductsBtn) {
+                    allProductsBtn.href = 'home-care.html';
+                    allProductsBtn.textContent = 'All Home Care';
+                }
+                if (viewCatalogLink) {
+                    viewCatalogLink.href = 'home-care.html';
+                    viewCatalogLink.innerHTML = 'View Home Care Catalog &rarr;';
+                }
+                if (oemComplianceText) {
+                    oemComplianceText.innerHTML =
+                        'We provide complete <strong>contract manufacturing (OEM / White Label)</strong> and <strong>custom labeling</strong> solutions. Launch under your own brand name with industrial quality control, customized active surfactant &amp; fragrance profiles, and leak-proof packaging.';
+                }
+                renderOfferHighlights([
+                    'Contract Manufacturing (OEM)',
+                    'Custom Brand Labeling & Artwork',
+                    'Bottles, Jerry Cans & Bulk Drums',
+                    'Lab-Tested Efficacy & Stability'
+                ]);
+                renderPackagingButtons([
+                    { title: 'Bottle / Spray', sub: 'Trigger / Angled / Flip-Top' },
+                    { title: 'Jerry Can', sub: '5 L / 10 L HDPE Can' },
+                    { title: 'Refill Pouch', sub: 'Stand-Up Spout / Refill' },
+                    { title: 'Bulk Drum', sub: '50 L / 200 L HDPE Drum' }
+                ]);
+                renderSelectOptions(labelingSelectEl, [
+                    'Custom Private Labeling (Your Brand)',
+                    'Hike Standard Labeling',
+                    'Unlabeled / Bulk Concentrate'
+                ]);
+                renderSelectOptions(packSizeSelectEl, [
+                    '500 ml / 1 L Retail Bottle',
+                    '5 L Jerry Can',
+                    '25 L / 50 L Bulk Drum',
+                    '200 L Industrial Drum',
+                    'Custom Fill Volume'
+                ]);
+            } else if (isBeverageMukhwasProduct) {
+                if (breadcrumbCatalogLink) {
+                    breadcrumbCatalogLink.href = 'beverages.html';
+                    breadcrumbCatalogLink.textContent = 'Beverages Premix & Mukhwas';
+                }
+                if (allProductsBtn) {
+                    allProductsBtn.href = 'beverages.html';
+                    allProductsBtn.textContent = 'All Beverages & Mukhwas';
+                }
+                if (viewCatalogLink) {
+                    viewCatalogLink.href = 'beverages.html';
+                    viewCatalogLink.innerHTML = 'View Beverages &amp; Mukhwas Catalog &rarr;';
+                }
+            } else {
+                if (breadcrumbCatalogLink) {
+                    breadcrumbCatalogLink.href = 'products.html';
+                    breadcrumbCatalogLink.textContent = 'Food, Spices & Seasonings';
+                }
+            }
+
             document.getElementById('breadcrumbName').textContent = product.name;
             document.getElementById('detailTitle').textContent = product.name;
             document.getElementById('detailDescription').textContent = product.description;
@@ -310,8 +461,11 @@
                 .join('');
 
             // Packaging selection logic
-            let selectedPackaging = 'Box';
-            const pkgButtons = document.querySelectorAll('.pkg-btn');
+            const pkgButtons = document.querySelectorAll('#packagingOptions .pkg-btn');
+            const activePkgBtn = document.querySelector('#packagingOptions .pkg-btn.active');
+            let selectedPackaging = activePkgBtn
+                ? activePkgBtn.getAttribute('data-packaging')
+                : (isCosmeticProduct ? 'Bottle / Pump' : 'Box');
             pkgButtons.forEach((btn) => {
                 btn.addEventListener('click', () => {
                     selectedPackaging = btn.getAttribute('data-packaging');
@@ -332,25 +486,68 @@
             const packSizeSelect = document.getElementById('packSizeOption');
 
             whatsappBtn.addEventListener('click', () => {
-                const msg = [
-                    `*Product & Contract Manufacturing Inquiry - Hike*`,
-                    `===================================`,
-                    `*Product:* ${product.name}`,
-                    `*Category:* ${product.categoryLabel} (${product.formLabel})`,
-                    `*Packaging Option:* ${selectedPackaging}`,
-                    `*Labeling:* ${labelingSelect.value}`,
-                    `*Pack Size:* ${packSizeSelect.value}`,
-                    ``,
-                    `Please share MOQ, pricing, and private-labeling details.`
-                ].join('\n');
+                const rangeText = (product.forms || [])
+                    .map((f) => f.charAt(0).toUpperCase() + f.slice(1).replace(/-/g, ' '))
+                    .join(', ') || product.formLabel;
+
+                let msgLines;
+                if (isCosmeticProduct) {
+                    msgLines = [
+                        `*Cosmetics & Personal Care OEM Inquiry - Hike*`,
+                        `=========================================`,
+                        `*Product:* ${product.name}`,
+                        `*Range:* ${product.categoryLabel} (${rangeText})`,
+                        `*Container / Packaging:* ${selectedPackaging}`,
+                        `*Branding / Labeling:* ${labelingSelect.value}`,
+                        `*Fill Volume / Pack Size:* ${packSizeSelect.value}`,
+                        ``,
+                        `Please share MOQ, formulation specs, and private-labeling details.`
+                    ];
+                } else if (isHomeCareProduct) {
+                    msgLines = [
+                        `*Home Care & Cleaning OEM Inquiry - Hike*`,
+                        `=========================================`,
+                        `*Product:* ${product.name}`,
+                        `*Range:* ${product.categoryLabel} (${rangeText})`,
+                        `*Container / Packaging:* ${selectedPackaging}`,
+                        `*Branding / Labeling:* ${labelingSelect.value}`,
+                        `*Fill Volume / Pack Size:* ${packSizeSelect.value}`,
+                        ``,
+                        `Please share MOQ, active concentration specs, and private-labeling details.`
+                    ];
+                } else {
+                    msgLines = [
+                        `*Product & Contract Manufacturing Inquiry - Hike*`,
+                        `===================================`,
+                        `*Product:* ${product.name}`,
+                        `*Category:* ${product.categoryLabel} (${product.formLabel})`,
+                        `*Packaging Option:* ${selectedPackaging}`,
+                        `*Labeling:* ${labelingSelect.value}`,
+                        `*Pack Size:* ${packSizeSelect.value}`,
+                        ``,
+                        `Please share MOQ, pricing, and private-labeling details.`
+                    ];
+                }
 
                 const targetPhone = '919023979663';
-                window.open(`https://wa.me/${targetPhone}?text=${encodeURIComponent(msg)}`, '_blank');
+                window.open(`https://wa.me/${targetPhone}?text=${encodeURIComponent(msgLines.join('\n'))}`, '_blank');
             });
 
-            // Related products (same category first, fallback to others)
+            // Related products (same division & category first, never mixing food, beverages/mukhwas, cosmetics & home care)
             const related = products
-                .filter((p) => p.slug !== product.slug)
+                .filter((p) => {
+                    if (p.slug === product.slug) return false;
+                    if (isCosmeticProduct) return p.categoryId === 'cosmetics';
+                    if (isHomeCareProduct) return p.categoryId === 'home-care';
+                    if (isBeverageMukhwasProduct) {
+                        return BEVERAGE_MUKHWAS_CATS.includes(p.categoryId);
+                    }
+                    return (
+                        p.categoryId !== 'cosmetics' &&
+                        p.categoryId !== 'home-care' &&
+                        !BEVERAGE_MUKHWAS_CATS.includes(p.categoryId)
+                    );
+                })
                 .sort((a, b) => {
                     const aMatch = (a.categories || []).some((c) => (product.categories || []).includes(c)) ? 1 : 0;
                     const bMatch = (b.categories || []).some((c) => (product.categories || []).includes(c)) ? 1 : 0;
