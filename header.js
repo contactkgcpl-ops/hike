@@ -17,7 +17,21 @@
             <nav class="nav-menu" id="navMenu">
                 <ul class="nav-list">
                     <li><a href="index.html" class="nav-link" data-page="index">Home</a></li>
-                    <li><a href="products.html" class="nav-link" data-page="products">Products</a></li>
+                    <li class="dropdown">
+                        <a href="products.html" class="nav-link dropdown-toggle" id="productsToggle" data-page="products">
+                            Products
+                            <svg class="dropdown-arrow" viewBox="0 0 24 24" width="16" height="16">
+                                <path d="M6 9l6 6 6-6" fill="none" stroke="currentColor" stroke-width="2"
+                                    stroke-linecap="round" stroke-linejoin="round" />
+                            </svg>
+                        </a>
+                        <ul class="dropdown-menu">
+                            <li><a href="products.html" data-page="products-food">Food, Spices &amp; Seasonings</a></li>
+                            <li><a href="beverages.html" data-page="beverages">Beverages Premix &amp; Mukhwas</a></li>
+                            <li><a href="cosmetics.html" data-page="cosmetics">Cosmetics &amp; Personal Care</a></li>
+                            <li><a href="home-care.html" data-page="home-care">Home Care &amp; Cleaning</a></li>
+                        </ul>
+                    </li>
 
                     <li><a href="about.html" class="nav-link" data-page="about">About Us</a></li>
                     <!-- <li><a href="projects.html" class="nav-link" data-page="projects">Projects</a></li> -->
@@ -92,6 +106,20 @@
     if (navMenu) {
         if (currentSlug === 'index') {
             navMenu.querySelector('[data-page="index"]')?.classList.add('active');
+        } else if (currentSlug === 'products') {
+            navMenu.querySelector('[data-page="products"]')?.classList.add('active');
+            navMenu.querySelector('[data-page="products-food"]')?.classList.add('active');
+        } else if (currentSlug === 'beverages') {
+            navMenu.querySelector('[data-page="products"]')?.classList.add('active');
+            navMenu.querySelector('[data-page="beverages"]')?.classList.add('active');
+        } else if (currentSlug === 'cosmetics') {
+            navMenu.querySelector('[data-page="products"]')?.classList.add('active');
+            navMenu.querySelector('[data-page="cosmetics"]')?.classList.add('active');
+        } else if (currentSlug === 'home-care') {
+            navMenu.querySelector('[data-page="products"]')?.classList.add('active');
+            navMenu.querySelector('[data-page="home-care"]')?.classList.add('active');
+        } else if (currentSlug === 'product-detail') {
+            navMenu.querySelector('[data-page="products"]')?.classList.add('active');
         } else if (currentSlug === 'projects' || currentSlug.endsWith('-consultancy')) {
             navMenu.querySelector('[data-page="projects"]')?.classList.add('active');
         } else if (serviceSlugs.includes(currentSlug)) {
@@ -164,8 +192,7 @@
         }
 
         // Mobile navigation & dropdown handling
-        const servicesToggle = document.getElementById('servicesToggle');
-        const servicesDropdown = servicesToggle ? servicesToggle.closest('.dropdown') : null;
+        const dropdowns = document.querySelectorAll('.nav-menu .dropdown');
         const menuLinks = document.querySelectorAll('.nav-menu a');
 
         menuLinks.forEach((link) => {
@@ -173,10 +200,16 @@
                 if (window.innerWidth <= 991) {
                     const href = link.getAttribute('href') || '';
 
-                    if (link.id === 'servicesToggle' || href === '#') {
+                    if (link.classList.contains('dropdown-toggle') || href === '#') {
                         e.preventDefault();
-                        if (servicesDropdown) {
-                            servicesDropdown.classList.toggle('active');
+                        const parentDropdown = link.closest('.dropdown');
+                        dropdowns.forEach((dd) => {
+                            if (dd !== parentDropdown) {
+                                dd.classList.remove('active');
+                            }
+                        });
+                        if (parentDropdown) {
+                            parentDropdown.classList.toggle('active');
                         }
                         return;
                     }
@@ -202,9 +235,7 @@
         window.addEventListener('resize', () => {
             if (window.innerWidth > 991) {
                 closeMobileMenu();
-                if (servicesDropdown) {
-                    servicesDropdown.classList.remove('active');
-                }
+                dropdowns.forEach((dd) => dd.classList.remove('active'));
             }
         });
     }
