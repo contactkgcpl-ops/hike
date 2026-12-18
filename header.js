@@ -17,6 +17,7 @@
             <nav class="nav-menu" id="navMenu">
                 <ul class="nav-list">
                     <li><a href="index.html" class="nav-link" data-page="index">Home</a></li>
+                    <li><a href="about.html" class="nav-link" data-page="about">About Us</a></li>
                     <li class="dropdown">
                         <a href="products.html" class="nav-link dropdown-toggle" id="productsToggle" data-page="products">
                             Products
@@ -32,8 +33,6 @@
                             <li><a href="home-care.html" data-page="home-care">Home Care &amp; Cleaning</a></li>
                         </ul>
                     </li>
-
-                    <li><a href="about.html" class="nav-link" data-page="about">About Us</a></li>
                     <!-- <li><a href="projects.html" class="nav-link" data-page="projects">Projects</a></li> -->
                     <li class="dropdown">
                         <a href="#" class="nav-link dropdown-toggle" id="servicesToggle" data-page="services">
