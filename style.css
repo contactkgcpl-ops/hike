@@ -197,7 +197,7 @@ ul {
 .nav-list {
     display: flex;
     align-items: center;
-    gap: 2.2rem;
+    gap: 1.75rem;
 }
 
 .nav-link {
@@ -210,6 +210,7 @@ ul {
     display: inline-flex;
     align-items: center;
     gap: 0.35rem;
+    white-space: nowrap;
 }
 
 .nav-link:hover,
@@ -299,17 +300,48 @@ ul {
 }
 
 /* Header Button Style */
+.header-cta {
+    display: flex;
+    align-items: center;
+    gap: 0.65rem;
+    flex-shrink: 0;
+}
+
+.mobile-only-nav-item {
+    display: none;
+}
+
 .btn-consultation-header {
     background-color: var(--color-primary);
     color: var(--color-text-light);
-    padding: 0.65rem 1.25rem;
+    border: 1.5px solid transparent;
+    padding: 0.6rem 1.1rem;
     font-size: 0.85rem;
     border-radius: 4px;
+    white-space: nowrap;
 }
 
 .btn-consultation-header:hover {
     background-color: var(--color-accent);
     transform: translateY(-1px);
+}
+
+.btn-ecommerce-header {
+    background-color: #14452C;
+    color: var(--color-text-light);
+    border: 1.5px solid transparent;
+    padding: 0.6rem 1.05rem;
+    font-size: 0.85rem;
+    border-radius: 4px;
+    white-space: nowrap;
+    box-shadow: 0 4px 12px rgba(20, 69, 44, 0.32);
+}
+
+.btn-ecommerce-header:hover {
+    background-color: #0D311E;
+    color: var(--color-text-light);
+    transform: translateY(-1px);
+    box-shadow: 0 6px 16px rgba(20, 69, 44, 0.45);
 }
 
 /* Mobile Toggle Hamburger button */
@@ -607,6 +639,25 @@ ul {
 
 /* Extra Large Screens / Hover effects block */
 @media (max-width: 1200px) {
+    .header-container {
+        padding: 0 1.25rem;
+    }
+
+    .nav-list {
+        gap: 1.15rem;
+    }
+
+    .nav-link {
+        font-size: 0.9rem;
+    }
+
+    .btn-consultation-header,
+    .btn-ecommerce-header {
+        padding: 0.55rem 0.85rem;
+        font-size: 0.8rem;
+        gap: 0.45rem;
+    }
+
     .features-container {
         grid-template-columns: repeat(3, 1fr);
         gap: 2rem;
@@ -626,6 +677,11 @@ ul {
 
     .header-cta {
         display: none;
+    }
+
+    .mobile-only-nav-item {
+        display: list-item;
+        width: 100%;
     }
 
     .mobile-toggle {
@@ -658,6 +714,26 @@ ul {
         width: 100%;
         border-bottom: 1px solid #EDF2F7;
         padding-bottom: 0.8rem;
+    }
+
+    .nav-link.nav-link-ecommerce {
+        background-color: #14452C;
+        color: #FFFFFF;
+        font-weight: 600;
+        justify-content: center;
+        padding: 0.75rem 1.25rem;
+        border-radius: 6px;
+        border-bottom: none;
+        box-shadow: 0 4px 12px rgba(20, 69, 44, 0.28);
+        margin-top: 0.25rem;
+    }
+
+    .nav-link.nav-link-ecommerce:hover,
+    .nav-link.nav-link-ecommerce:focus-visible {
+        background-color: #0D311E;
+        color: #FFFFFF;
+        transform: translateY(-1px);
+        box-shadow: 0 6px 16px rgba(20, 69, 44, 0.4);
     }
 
     .nav-link::after {
